@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <title>Photobox</title>
+    <script src="dist/index.js" defer></script>
+  </head>
+  <body>
+    <h1>Photobox</h1>
+
+    <p>
+      <button id="load_gallery">Charger la galerie</button>
+      <button id="first">first</button>
+      <button id="prev">prev</button>
+      <button id="next">next</button>
+      <button id="last">last</button>
+    </p>
+
+    <section id="la_galerie"></section>
+    <section id="la_photo"></section>
+
+    <script id="photo-template" type="text/x-handlebars-template">
+      <article>
+        <h2>{{title}}</h2>
+        <img src="{{image}}" alt="{{title}}">
+        <p>{{description}}</p>
+        <p>type : {{type}}</p>
+        <p>categorie : <span id="la_categorie"></span></p>
+        <ul id="les_commentaires"></ul>
+      </article>
+    </script>
+
+    <script id="gallery-template" type="text/x-handlebars-template">
+      {{#each photos}}
+        <button class="vignette" data-photo-id="{{id}}">
+          <img src="{{thumbnail}}" alt="{{title}}">
+          <span>{{title}}</span>
+        </button>
+      {{/each}}
+    </script>
+  </body>
+</html>
